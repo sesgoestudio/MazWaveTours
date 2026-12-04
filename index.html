@@ -537,6 +537,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             brand: "MazWaveTours",
             phone: "526693285696",
             googleReviewUrl: "https://maps.app.goo.gl/9CWtZ9K49fBnbM4j9",
+            satisfiedClients: 500,
             slogan: "Haciendo de Mazatlán tu paraíso marítimo",
             heroTitle: "Vive el Mar de Mazatlán al Máximo",
             heroSubtitle: "Renta de yates privados, trimaranes de lujo para grupos, avistamiento de ballenas y experiencias inolvidables en el Pacífico.",
@@ -769,6 +770,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             // Estos dos identificadores pertenecían a una versión anterior del encabezado.
             // Actualizar solo elementos que realmente existan en esta versión del HTML.
+            const trustCounter = document.querySelector('.trust-number[data-count-to]');
+            if (trustCounter) trustCounter.dataset.countTo = String(Math.max(0, Math.floor(Number(db.satisfiedClients ?? 500) || 0)));
             const heroTitle = document.getElementById('heroTitle');
             const heroSubtitle = document.getElementById('heroSubtitle');
             if (heroTitle) heroTitle.textContent = db.heroTitle || '';
