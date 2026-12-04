@@ -199,6 +199,11 @@
                         <p class="text-xs text-slate-500 mt-2">Pega aquí el enlace oficial para escribir una reseña. La invitación pública y el enlace del footer aparecerán solo cuando guardes una URL válida de Google.</p>
                     </div>
                     <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Clientes satisfechos mostrados en la página</label>
+                        <input type="number" id="cfgSatisfiedClients" min="0" max="10000000" step="1" oninput="updateGeneralField('satisfiedClients', Math.max(0, Math.floor(Number(this.value) || 0)))" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition" placeholder="500">
+                        <p class="text-[11px] text-slate-500 mt-1">Actualiza el contador de “Clientes satisfechos” en la página principal.</p>
+                    </div>
+                    <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Nombre de la Marca</label>
                         <input type="text" id="cfgBrand" oninput="updateGeneralField('brand', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition">
                     </div>
@@ -278,6 +283,7 @@
             brand: "MazWaveTours",
             phone: "526693285696",
             googleReviewUrl: "https://maps.app.goo.gl/9CWtZ9K49fBnbM4j9",
+            satisfiedClients: 500,
             slogan: "Haciendo de Mazatlán tu paraíso marítimo",
             heroTitle: "Vive el Mar de Mazatlán al Máximo",
             heroSubtitle: "Renta de yates privados, trimaranes de lujo para grupos, avistamiento de ballenas y experiencias inolvidables en el Pacífico.",
@@ -409,6 +415,8 @@
         function loadAdminData() {
             db = cleanLocationReferences(db);
             document.getElementById('cfgBrand').value = db.brand;
+            const satisfiedClientsInput = document.getElementById('cfgSatisfiedClients');
+            if (satisfiedClientsInput) satisfiedClientsInput.value = Math.max(0, Math.floor(Number(db.satisfiedClients ?? 500) || 0));
             document.getElementById('cfgPhone').value = db.phone || '';
             const reviewInput = document.getElementById('cfgGoogleReviewUrl');
             if (reviewInput) reviewInput.value = db.googleReviewUrl || '';
