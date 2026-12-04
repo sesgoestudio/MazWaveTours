@@ -178,8 +178,16 @@
             </section>
 
             <!-- General Settings -->
-            <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 backdrop-blur-sm">
-                <h3 class="text-base font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-gear text-cyan-400 mr-2"></i> Ajustes Generales y WhatsApp</h3>
+            <section id="generalSettingsPanel" class="rounded-2xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-sm overflow-hidden">
+                <details>
+                    <summary class="list-none cursor-pointer p-4 sm:p-5 flex items-center justify-between gap-4 select-none">
+                        <div class="min-w-0">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-gear text-cyan-400"></i> Ajustes Generales y WhatsApp</h3>
+                            <p class="text-xs text-slate-400 mt-1">Configuración de marca, contacto y portada</p>
+                        </div>
+                        <span class="shrink-0 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-cyan-300"><i class="fa-solid fa-chevron-down"></i> Desplegar</span>
+                    </summary>
+                    <div class="border-t border-slate-800 p-4 sm:p-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">WhatsApp de Contacto (con código de país)</label>
@@ -233,7 +241,9 @@
                         </div>
                     </div>
                 </div>
-            </div>
+                    </div>
+                </details>
+            </section>
 
 
             <!-- Items List -->
