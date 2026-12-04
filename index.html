@@ -1197,9 +1197,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         (function initTrustCounter() {
             const number = document.querySelector('[data-count-to]');
             if (!number) return;
-            const target = Number(number.dataset.countTo);
+            // Leer el valor desde data-count-to al momento de pintar, no al iniciar el script:
+            // el catálogo de Supabase llega de forma asíncrona después de esta animación.
             const suffix = number.dataset.countSuffix || '';
-            const finish = () => { number.textContent = target.toLocaleString('es-MX') + suffix; };
+            const currentTarget = () => Math.max(0, Math.floor(Number(number.dataset.countTo) || 0));
+            const finish = () => { number.textContent = currentTarget().toLocaleString('es-MX') + suffix; };
             let introFinished = false;
             let started = false;
             const startObserver = () => {
@@ -1215,7 +1217,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     const tick = now => {
                         const progress = Math.min(1, (now - startTime) / duration);
                         const eased = 1 - Math.pow(1 - progress, 3);
-                        number.textContent = Math.round(target * eased).toLocaleString('es-MX') + suffix;
+                        number.textContent = Math.round(currentTarget() * eased).toLocaleString('es-MX') + suffix;
                         if (progress < 1) requestAnimationFrame(tick);
                         else finish();
                     };
